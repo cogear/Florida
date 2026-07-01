@@ -1,0 +1,270 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: #05070d;
+  color: #e8eef4;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  overflow: hidden;
+}
+
+.app {
+  position: fixed;
+  inset: 0;
+}
+
+.app canvas {
+  display: block;
+  touch-action: none;
+}
+
+/* Overlay layer: transparent to clicks, panels re-enable pointer events */
+.overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.panel {
+  position: absolute;
+  pointer-events: auto;
+  background: rgba(11, 17, 27, 0.82);
+  border: 1px solid rgba(90, 130, 160, 0.22);
+  border-radius: 12px;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+}
+
+.panel-tl {
+  top: 16px;
+  left: 16px;
+  width: 268px;
+  padding: 16px 16px 14px;
+}
+
+.panel-r {
+  top: 16px;
+  right: 16px;
+  padding: 12px 14px;
+}
+
+.panel-b {
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  width: min(720px, calc(100vw - 32px));
+  padding: 12px 16px;
+}
+
+.title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.title-3d {
+  color: #4fd1e6;
+  margin-left: 4px;
+}
+
+.subtitle {
+  margin: 2px 0 14px;
+  font-size: 12px;
+  color: #8ba3b6;
+}
+
+.field {
+  display: block;
+  margin-bottom: 12px;
+}
+
+.field-label {
+  display: block;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #8ba3b6;
+  margin-bottom: 5px;
+}
+
+.select {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #10192599;
+  color: #e8eef4;
+  border: 1px solid rgba(90, 130, 160, 0.3);
+  font-size: 14px;
+}
+
+.range,
+.slider {
+  width: 100%;
+  accent-color: #4fd1e6;
+}
+
+.range-ends {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  color: #6f8698;
+  margin-top: 2px;
+}
+
+.segmented {
+  display: flex;
+  gap: 4px;
+  background: #10192599;
+  border: 1px solid rgba(90, 130, 160, 0.3);
+  border-radius: 8px;
+  padding: 3px;
+}
+
+.seg {
+  flex: 1;
+  padding: 6px 8px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: #a9bccb;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.seg.on {
+  background: #4fd1e6;
+  color: #04121a;
+}
+
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #cdd9e3;
+  cursor: pointer;
+  margin-top: 4px;
+}
+
+.toggle input {
+  accent-color: #4fd1e6;
+}
+
+.hint {
+  margin: 10px 0 0;
+  font-size: 11px;
+  color: #6f8698;
+  line-height: 1.4;
+}
+
+/* Scrubber */
+.scrubber {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.play-btn {
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(90, 130, 160, 0.35);
+  background: #4fd1e6;
+  color: #04121a;
+  font-size: 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.play-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.stamp {
+  flex: 0 0 auto;
+  min-width: 150px;
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.stamp-main {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.stamp-utc {
+  color: #7fb2cf;
+  font-weight: 500;
+  margin-left: 4px;
+}
+
+.stamp-loading {
+  color: #e6b64f;
+}
+
+.stamp-sub {
+  font-size: 11px;
+  color: #7f95a6;
+}
+
+/* Legend */
+.legend {
+  width: 180px;
+}
+
+.legend-title {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #8ba3b6;
+  margin-bottom: 6px;
+}
+
+.legend-bar {
+  display: flex;
+  height: 14px;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.legend-cell {
+  flex: 1;
+}
+
+.legend-ticks {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  color: #7f95a6;
+  margin-top: 4px;
+}
+
+/* Toast-style error (no browser alert/dialog per project conventions) */
+.toast {
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: auto;
+  background: rgba(120, 30, 40, 0.92);
+  border: 1px solid rgba(240, 120, 130, 0.5);
+  color: #ffe4e6;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-size: 13px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+}
