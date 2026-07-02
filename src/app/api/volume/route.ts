@@ -11,6 +11,11 @@ export async function GET(req: NextRequest) {
   if (!key || !KEY_RE.test(key)) {
     return new Response('bad or missing key', { status: 400 });
   }
+  // Reject site/key mismatches (e.g. a stale scan list right after a site
+  // switch) before burning seconds building the wrong volume.
+  if (key.split('/')[3] !== site) {
+    return new Response('key does not belong to site', { status: 400 });
+  }
 
   try {
     const vol = await getOrBuildVolume(key, site);

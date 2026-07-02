@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { getSites, getRecentScans } from './actions';
 import { RadarScene, type RenderMode } from '@/components/RadarScene';
+import type { MapStyle } from '@/components/GroundMap';
 import { SiteSelector } from '@/components/SiteSelector';
 import { TimeScrubber } from '@/components/TimeScrubber';
 import { Legend } from '@/components/Legend';
@@ -27,6 +28,7 @@ export default function Page() {
   const [pointSize, setPointSize] = useState(2.4);
   const [volumeDensity, setVolumeDensity] = useState(0.16);
   const [volumeMinDbz, setVolumeMinDbz] = useState(18);
+  const [mapStyle, setMapStyle] = useState<MapStyle>('dark');
   const [vertExaggeration, setVertExaggeration] = useState(5);
   const [elevationDeg, setElevationDeg] = useState(22);
   const [error, setError] = useState<string | null>(null);
@@ -45,6 +47,9 @@ export default function Page() {
     setPlaying(false);
     setFrame(null);
     setVolume(null);
+    // Clear immediately so the load effect can't pair the previous site's
+    // scan keys with the new siteId while the new list is in flight.
+    setScans([]);
     getRecentScans(siteId)
       .then((list) => {
         if (cancelled) return;
@@ -132,6 +137,8 @@ export default function Page() {
         volumeDensity={volumeDensity}
         volumeMinDbz={volumeMinDbz}
         elevationDeg={elevationDeg}
+        onElevationChange={setElevationDeg}
+        mapStyle={mapStyle}
       />
 
       <div className="overlay">
@@ -203,6 +210,24 @@ export default function Page() {
             </>
           )}
 
+          <div className="field">
+            <span className="field-label">Base map</span>
+            <div className="segmented">
+              <button className={mapStyle === 'dark' ? 'seg on' : 'seg'} onClick={() => setMapStyle('dark')}>
+                Map
+              </button>
+              <button
+                className={mapStyle === 'satellite' ? 'seg on' : 'seg'}
+                onClick={() => setMapStyle('satellite')}
+              >
+                Satellite
+              </button>
+              <button className={mapStyle === 'off' ? 'seg on' : 'seg'} onClick={() => setMapStyle('off')}>
+                Off
+              </button>
+            </div>
+          </div>
+
           <label className="field">
             <span className="field-label">Vertical exaggeration · {vertExaggeration}×</span>
             <input
@@ -242,8 +267,13 @@ export default function Page() {
           <p className="hint">
             {fly
               ? 'WASD/RF to move · drag to look'
-              : 'Drag to orbit · scroll to zoom · right-drag to pan'}
+              : 'Drag to orbit & tilt · scroll to zoom · right-drag to pan'}
           </p>
+          {mapStyle !== 'off' && (
+            <p className="hint">
+              {mapStyle === 'satellite' ? 'Imagery © Esri' : 'Map © OpenStreetMap contributors © CARTO'}
+            </p>
+          )}
         </div>
 
         <div className="panel panel-r">

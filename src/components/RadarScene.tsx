@@ -5,6 +5,7 @@ import { OrbitControls, FlyControls } from '@react-three/drei';
 import { PointCloud } from './PointCloud';
 import { VolumeCloud } from './VolumeCloud';
 import { GroundReference } from './GroundReference';
+import { GroundMap, type MapStyle } from './GroundMap';
 import { HeightScale } from './HeightScale';
 import { CameraRig } from './CameraRig';
 import type { Frame } from './useScanData';
@@ -24,6 +25,8 @@ export function RadarScene({
   volumeDensity,
   volumeMinDbz,
   elevationDeg,
+  onElevationChange,
+  mapStyle,
 }: {
   mode: RenderMode;
   frame: Frame | null;
@@ -35,6 +38,8 @@ export function RadarScene({
   volumeDensity: number;
   volumeMinDbz: number;
   elevationDeg: number;
+  onElevationChange: (deg: number) => void;
+  mapStyle: MapStyle;
 }) {
   return (
     <Canvas
@@ -46,6 +51,7 @@ export function RadarScene({
       <fog attach="fog" args={['#05070d', 400, 1400]} />
       <ambientLight intensity={0.9} />
 
+      <GroundMap site={site} mapStyle={mapStyle} />
       <GroundReference site={site} />
       <HeightScale exaggeration={vertExaggeration} />
       {mode === 'volume' ? (
@@ -72,7 +78,7 @@ export function RadarScene({
             maxDistance={1600}
             minDistance={4}
           />
-          <CameraRig elevationDeg={elevationDeg} />
+          <CameraRig elevationDeg={elevationDeg} onElevationChange={onElevationChange} />
         </>
       )}
     </Canvas>

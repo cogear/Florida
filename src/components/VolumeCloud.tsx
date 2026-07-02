@@ -83,7 +83,9 @@ void main() {
       // see-through all the way to the core.
       float skin = smoothstep(uMinDbz, uMinDbz + 2.0, dbz) * (1.0 - smoothstep(uMinDbz + 2.0, uMinDbz + 4.0, dbz));
       float fill = smoothstep(uMinDbz + 4.0, 47.0, dbz);
-      float a = clamp((skin * 0.35 + fill * fill) * uDensity * 4.0, 0.0, 1.0);
+      // Skin at 0.15 and a cubic fill keep the outer shell and mid-intensity
+      // layers faint so the solid red core reads clearly through them.
+      float a = clamp((skin * 0.15 + fill * fill * fill) * uDensity * 4.0, 0.0, 1.0);
       vec3 c = transferColor(dbz) * shade;
       acc.rgb += (1.0 - acc.a) * a * c;
       acc.a += (1.0 - acc.a) * a;
